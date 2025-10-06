@@ -1,0 +1,141 @@
+# Database Chatbot Setup Guide
+
+## 📁 File Structure
+```
+your_project/
+│
+├── app.py
+├── .env
+├── requirements.txt
+└── database_setup.sql
+```
+
+## Step 1: Install PostgreSQL
+1. Download PostgreSQL from: https://www.postgresql.org/download/
+2. Install and remember your password (default user: `postgres`)
+3. Open `pgAdmin` or terminal
+
+## Step 2: Create Database & Table
+Open PostgreSQL terminal (psql) and run:
+```sql
+CREATE DATABASE chatbot_db;
+\c chatbot_db;
+
+CREATE TABLE products (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    price DECIMAL(10, 2),
+    stock INTEGER,
+    category VARCHAR(50)
+);
+
+INSERT INTO products (name, price, stock, category) VALUES
+('Laptop', 75000, 15, 'Electronics'),
+('Mouse', 500, 100, 'Electronics'),
+('Keyboard', 1500, 50, 'Electronics'),
+('Chair', 8000, 20, 'Furniture'),
+('Desk', 15000, 10, 'Furniture');
+```
+
+## Step 3: Setup .env File
+Create a `.env` file and add:
+```
+DB_USER=postgres
+DB_PASSWORD=your_password_here
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=chatbot_db
+
+OLLAMA_MODEL=llama3.2
+OLLAMA_URL=http://localhost:11434
+```
+
+**Important:** Replace `your_password_here` with your actual PostgreSQL password!
+
+## Step 4: Install Ollama
+### Windows:
+1. Go to: https://ollama.com/download
+2. Download and install Ollama
+3. Open Command Prompt and run:
+```bash
+ollama serve
+```
+4. Open another Command Prompt and run:
+```bash
+ollama pull llama3.2
+```
+
+### Linux/Mac:
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+ollama serve
+ollama pull llama3.2
+```
+
+## Step 5: Install Python Packages
+Open terminal in your project folder:
+```bash
+pip install -r requirements.txt
+```
+
+## Step 6: Run the App
+1. Make sure Ollama is running:
+```bash
+ollama serve
+```
+
+2. In another terminal, run:
+```bash
+python app.py
+```
+
+3. Browser will open automatically at: http://localhost:7860
+
+## How to Use:
+Ask questions like:
+- "How many products are there?"
+- "Show all products"
+- "What is the average price?"
+- "Show products above 500 taka"
+- "List all Electronics items"
+
+## Troubleshooting:
+
+### ❌ Ollama Not Running:
+```bash
+ollama serve
+```
+
+### ❌ Database Connection Error:
+- Check PostgreSQL is running
+- Check `.env` file username/password
+- Check database name is correct
+
+### ❌ Model Not Found:
+```bash
+ollama pull llama3.2
+```
+
+### ❌ .env file not loading:
+- Make sure `.env` file is in the same folder as `app.py`
+- Check there are no spaces around `=` in `.env`
+
+---
+
+## 🚀 Quick Start Commands:
+```bash
+# Terminal 1 - Start Ollama
+ollama serve
+
+# Terminal 2 - Run App
+python app.py
+```
+
+## 🔒 Security Note:
+- Never share your `.env` file
+- Add `.env` to `.gitignore` if using Git:
+```
+echo ".env" >> .gitignore
+```
+
+That's it! Your chatbot is ready! 🎉

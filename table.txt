@@ -1,0 +1,33 @@
+
+CREATE TABLE employees (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    join_date DATE NOT NULL
+);
+
+INSERT INTO employees (name, email, join_date) VALUES
+('Rahim Uddin', 'rahim@example.com', '2016-02-10'),
+('Karim Ali', 'karim@example.com', '2018-07-22'),
+('Fatema Begum', 'fatema@example.com', '2020-11-15'),
+('Sayem Biswas', 'sayem@example.com', '2023-04-05');
+
+
+
+########################################################################################
+
+
+
+CREATE TABLE products (
+    id SERIAL PRIMARY KEY,
+    product_name VARCHAR(100) NOT NULL,
+    category VARCHAR(50),
+    price NUMERIC(10,2)
+);
+
+
+INSERT INTO products (product_name, category, price) VALUES
+('Laptop Dell XPS', 'Electronics', 65000),
+('iPhone 14', 'Electronics', 120000),
+('Samsung TV', 'Electronics', 55000),
+('Office Chair', 'Furniture', 15000);

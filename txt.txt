@@ -1,0 +1,128 @@
+# 📥 Ollama Install & Run - Easy English Guide
+
+## **Step 1: Download Ollama**
+
+### **For Windows:**
+1. Open browser and go to: **https://ollama.com/download**
+2. Click "Download for Windows" button
+3. `OllamaSetup.exe` file will download
+4. Double-click the downloaded file to install
+5. Click Next, Next and complete installation
+
+### **For Mac:**
+1. Open browser and go to: **https://ollama.com/download**
+2. Click "Download for Mac" button
+3. `.dmg` file will download
+4. Open file and drag Ollama icon to Applications folder
+
+### **For Linux:**
+Open Terminal and run this command:
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+---
+
+## **Step 2: Run Ollama**
+
+### **Windows:**
+1. Open **Start Menu**
+2. Search for: **"Ollama"**
+3. Click to open
+4. You'll see an icon in system tray (near clock) - means it's running
+
+**OR**
+
+Open Command Prompt and type:
+```bash
+ollama serve
+```
+
+### **Mac:**
+1. Go to **Applications** folder
+2. Double-click **Ollama** icon
+3. You'll see a llama icon in menu bar (top) - means it's running
+
+**OR**
+
+Open Terminal and type:
+```bash
+ollama serve
+```
+
+### **Linux:**
+Open Terminal and type:
+```bash
+ollama serve
+```
+
+---
+
+## **Step 3: Download the Model**
+
+While Ollama is running, open **another terminal/command prompt** and type:
+
+```bash
+ollama pull llama3.2
+```
+
+- It will take some time to download (1-2 GB size)
+- When complete, it will show "success"
+
+---
+
+## **Step 4: Test if Working**
+
+In terminal, type:
+```bash
+ollama run llama3.2
+```
+
+If you see a chat interface and can type, then **it's working!** ✅
+
+After testing, press `Ctrl + D` to exit.
+
+---
+
+## **Step 5: Use with Your Python Code**
+
+1. **Keep Ollama running** (don't close it)
+   - Windows: Icon will be in system tray
+   - Mac: Icon will be in menu bar
+   - Linux: Keep terminal with `ollama serve` open
+
+2. **Open another terminal** and run your Python code:
+```bash
+python your_code.py
+```
+
+---
+
+## 🔍 **If You Have Problems:**
+
+### **Check if Ollama is running:**
+In terminal, type:
+```bash
+ollama list
+```
+- Shows model list = Running ✅
+- Shows error = Not running ❌
+
+### **Start manually:**
+```bash
+ollama serve
+```
+Keep this terminal open, don't close it!
+
+---
+
+## ⚡ **Important Tips:**
+
+✅ Ollama must be **always running**  
+✅ Model downloads **only once**  
+✅ After computer restart, **start Ollama again**  
+✅ If firewall warning appears, click **"Allow"**  
+
+---
+
+Now install and test. If you face any problem, let me know! 😊
